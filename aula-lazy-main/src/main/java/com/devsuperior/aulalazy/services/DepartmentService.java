@@ -27,8 +27,8 @@ public class DepartmentService {
 
 	@Transactional(readOnly = true)
 	public List<EmployeeMinDTO> findEmployeesByDepartment(Long id) {
-		Optional<Department> result = repository.findById(id);
-		List<Employee> list = result.get().getEmployees();
-		return list.stream().map(x -> new EmployeeMinDTO(x)).toList();
+		Optional<Department> result = repository.findById(id); //com o findById fazemos a consulta ao banco de dados para trazer o Departament por id
+		List<Employee> list = result.get().getEmployees(); //com o getEmployees vamos ao banco para trazer a lista de Employee
+		return list.stream().map(x -> new EmployeeMinDTO(x)).toList(); 
 	}
 }
